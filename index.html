@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiraiSolutions × Kontekst HR Polska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:        #F2F1EE;
+  --ink:       #111111;
+  --ink-mid:   #8B8680;
+  --ink-light: #B5B0AA;
+  --border:    #E0DDD8;
+  --white:     #FFFFFF;
+
+  --ff-display: 'Plus Jakarta Sans', sans-serif;
+  --ff-body:    'Plus Jakarta Sans', sans-serif;
+  --ff-mono:    'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  background: #DDDBD7;
+  font-family: var(--ff-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── DECK WRAPPER ───────────────────────────────────── */
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── SLIDE ──────────────────────────────────────────── */
+.slide {
+  position: relative;
+  background: var(--bg);
+  width: 100%;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 5% 6%;
+}
+
+/* column grid overlay — exactly like MiraiWorks PDF */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(100% / 6 - 1px),
+    rgba(0,0,0,0.045) calc(100% / 6 - 1px),
+    rgba(0,0,0,0.045) calc(100% / 6)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+/* ─── SLIDE TOP BAR ──────────────────────────────────── */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: auto;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(12px, 1.3vw, 15px);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.section-tag {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+/* ─── SLIDE NUMBER ───────────────────────────────────── */
+.slide-n {
+  position: absolute;
+  bottom: 4%;
+  right: 6%;
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 10px);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+  z-index: 1;
+}
+
+/* ─── LABEL ──────────────────────────────────────────── */
+.label {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.72vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(8px, 1.2%, 14px);
+}
+.label::before {
+  content: '──';
+  font-family: var(--ff-mono);
+  font-size: 0.85em;
+  color: var(--ink-light);
+  letter-spacing: -0.05em;
+}
+
+/* ─── DISPLAY TYPE ───────────────────────────────────── */
+.display {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6.5vw, 78px);
+  line-height: 0.92;
+  letter-spacing: -0.038em;
+  color: var(--ink);
+}
+.display em {
+  font-style: normal;
+  color: var(--ink-mid);
+}
+.display-sm {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(26px, 3.8vw, 46px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* ─── BODY ───────────────────────────────────────────── */
+.body {
+  font-family: var(--ff-body);
+  font-weight: 300;
+  font-size: clamp(11px, 1.15vw, 14px);
+  line-height: 1.65;
+  color: var(--ink-mid);
+}
+.body-sm {
+  font-family: var(--ff-body);
+  font-weight: 300;
+  font-size: clamp(10px, 0.95vw, 12px);
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+.body strong { color: var(--ink); font-weight: 500; }
+
+/* ─── RULE ───────────────────────────────────────────── */
+.rule { width: 100%; height: 1px; background: var(--border); }
+.rule-sm { width: 36px; height: 2px; background: var(--ink); display: block; }
+
+/* ─── STAT CARD (white box — like MiraiWorks PDF) ────── */
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: clamp(12px, 2%, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-card.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.stat-value {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4.5vw, 56px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+.stat-card.dark .stat-value { color: var(--bg); }
+.stat-label {
+  font-family: var(--ff-body);
+  font-weight: 300;
+  font-size: clamp(9px, 0.85vw, 11px);
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+.stat-card.dark .stat-label { color: #888; }
+
+/* ─── CONTENT CARD ───────────────────────────────────── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: clamp(12px, 1.8%, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.card-num {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-light);
+}
+.card.dark .card-num { color: #555; }
+.card-title {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(13px, 1.5vw, 18px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.card.dark .card-title { color: var(--bg); }
+.card-body {
+  font-family: var(--ff-body);
+  font-weight: 300;
+  font-size: clamp(9px, 0.9vw, 11px);
+  line-height: 1.6;
+  color: var(--ink-mid);
+  flex: 1;
+}
+.card.dark .card-body { color: #888; }
+.card-foot {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 9px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  margin-top: auto;
+}
+.card.dark .card-foot { color: #AAA; border-color: #333; }
+
+/* ─── NOTE BOX ───────────────────────────────────────── */
+.note {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: clamp(10px, 1.5%, 16px);
+}
+.note-label {
+  font-family: var(--ff-mono);
+  font-size: clamp(7px, 0.65vw, 9px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+/* ─── BLOCKQUOTE ─────────────────────────────────────── */
+.bq {
+  border-left: 2px solid var(--ink);
+  padding-left: clamp(10px, 1.5%, 16px);
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(11px, 1.1vw, 13px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-style: italic;
+}
+.bq-source {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.65vw, 9px);
+  font-weight: 300;
+  color: var(--ink-light);
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+  font-style: normal;
+}
+
+/* ─── TICKER ─────────────────────────────────────────── */
+.ticker {
+  display: flex;
+  gap: clamp(16px, 3%, 32px);
+  align-items: center;
+  padding: clamp(8px, 1.2%, 12px) 0;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+.ticker-item {
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 9px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  white-space: nowrap;
+}
+.ticker-item strong { color: var(--ink); font-weight: 500; }
+
+/* ─── PILL BUTTON ────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--ff-mono);
+  font-size: clamp(8px, 0.7vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+.pill.outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+/* ─── LAYOUT HELPERS ─────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3.5%, 44px);
+}
+.col-l { display: flex; flex-direction: column; }
+.col-r { display: flex; flex-direction: column; gap: clamp(6px, 1%, 10px); }
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(6px, 1%, 10px);
+}
+
+/* ─── FLOW ROW ───────────────────────────────────────── */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(4px, 0.8%, 10px);
+  font-family: var(--ff-mono);
+  font-size: clamp(10px, 1vw, 14px);
+  color: var(--border);
+}
+
+/* ─── TABLE ROW ──────────────────────────────────────── */
+.trow {
+  display: grid;
+  grid-template-columns: 1fr auto 2fr auto 1.4fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.trow:last-child { border-bottom: none; }
+.tcell {
+  padding: clamp(8px, 1.2%, 14px) clamp(10px, 1.5%, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.tcell-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(4px, 0.6%, 8px);
+  font-family: var(--ff-mono);
+  font-size: clamp(10px, 0.9vw, 13px);
+  color: var(--ink-light);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.trow.dark { background: var(--ink); }
+.trow.dark .tcell-arrow { border-color: #333; color: #555; }
+
+/* ─── PRINT ──────────────────────────────────────────── */
+@media print {
+  body { background: white; }
+  .deck { padding: 0; gap: 0; max-width: none; }
+  .slide {
+    width: 297mm;
+    height: 210mm;
+    aspect-ratio: auto;
+    padding: 11mm 14mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .print-btn-wrap { display: none !important; }
+}
+
+@media (max-width: 700px) {
+  .two-col, .three-col, .flow { grid-template-columns: 1fr; }
+  .flow-arrow, .tcell-arrow { display: none; }
+  .slide { aspect-ratio: auto; min-height: 80vw; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ════════════════════════════════════════════
+     SLAJD 01 — OKŁADKA
+════════════════════════════════════════════ -->
+<div class="slide" style="justify-content:space-between;">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Kontekst HR Polska · 2026</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:clamp(10px,1.5%,18px);margin-top:auto;">
+    <div class="label">Propozycja współpracy</div>
+    <div class="display">Marketing.<br>Edukacja AI.<br><em>Wideo AI.</em></div>
+    <span class="rule-sm" style="margin-top:4px;"></span>
+    <p class="body" style="max-width:52%;">Kompleksowa propozycja dla Kontekst HR Polska — trzy obszary, jeden partner, mierzalne wyniki.</p>
+  </div>
+
+  <div style="margin-top:auto;">
+    <div class="rule" style="margin-bottom:clamp(10px,1.5%,16px);"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="section-tag" style="margin-bottom:3px;">Przygotował</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(11px,1.1vw,13px);letter-spacing:-0.01em;color:var(--ink);">Mateusz Więckowski</div>
+        <div class="body-sm">Założyciel, MiraiSolutions</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="section-tag" style="margin-bottom:3px;">Dla</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(11px,1.1vw,13px);letter-spacing:-0.01em;color:var(--ink);">Robert St. Bokacki</div>
+        <div class="body-sm">Wiceprezes Zarządu / CEO · Kontekst HR Polska</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">01</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 02 — ROZUMIEM, GDZIE JESTEŚCIE
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,16px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Kontekst</div>
+  </div>
+
+  <div class="label" style="margin-top:clamp(8px,1.2%,14px);">Wasza sytuacja</div>
+
+  <div class="two-col" style="flex:1;min-height:0;">
+    <div class="col-l" style="justify-content:flex-start;gap:clamp(8px,1.2%,14px);">
+      <div class="display-sm">23 lata.<br><em>Miękkie</em><br>kompetencje.<br>Twarde wyniki.</div>
+      <div class="bq" style="margin-top:clamp(8px,1.2%,14px);">
+        „Jeśli chcesz czegoś więcej, musisz najpierw stać się kimś więcej."
+        <div class="bq-source">— Johann Wolfgang von Goethe</div>
+      </div>
+    </div>
+    <div class="col-r" style="justify-content:flex-start;">
+      <div class="note">
+        <div class="note-label">Co zbudowaliście</div>
+        <p class="body-sm">Kontekst HR to firma doradczo-szkoleniowa o zasięgu międzynarodowym. 23 lata na rynku, ~3 000 uczestników szkoleń rocznie, 343 zadowolonych klientów. Marki premium: <strong>Toyota, Danone, Santander, Deloitte, PwC, EY</strong> i ponad 100 innych.</p>
+      </div>
+      <div class="note" style="margin-top:clamp(6px,1%,10px);">
+        <div class="note-label">Sprzedajecie najtrudniejszy produkt</div>
+        <p class="body-sm">Zmianę ludzkich zachowań. To wymaga nie tylko merytoryki — wymaga narracji, obecności i zaufania budowanego latami. I właśnie to macie. Czas sprawić, żeby pracowało na pełnych obrotach.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,0.8%,8px);margin-top:clamp(6px,1%,10px);">
+        <div class="stat-card dark">
+          <div class="stat-value">23</div>
+          <div class="stat-label">lata doświadczenia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">343</div>
+          <div class="stat-label">zadowolonych klientów</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-item"><strong>3 000</strong> uczestników rocznie</div>
+    <div class="ticker-item"><strong>10</strong> konsultantów</div>
+    <div class="ticker-item">Toyota · Danone · Santander · Deloitte · PwC · Ernst&Young · Nestle · Unilever · PGE</div>
+  </div>
+  <div class="slide-n">02</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 03 — TRZY RUCHY
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,18px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Wielki obraz</div>
+  </div>
+
+  <div class="label">Propozycja</div>
+  <div class="display-sm">Trzy ruchy. <em>Jeden partner.</em></div>
+
+  <div class="flow" style="flex:1;margin-top:clamp(8px,1.2%,14px);">
+    <div class="card" style="justify-content:space-between;">
+      <div>
+        <div class="card-num">Ruch 01</div>
+        <div class="card-title" style="margin-top:4px;">Marketing</div>
+        <p class="card-body" style="margin-top:6px;">Google, LinkedIn, Meta — każda złotówka rozliczana na koszt zapytania ofertowego, nie na zasięgi.</p>
+      </div>
+      <div class="card-foot">→ Więcej klientów na szkolenia</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card" style="justify-content:space-between;">
+      <div>
+        <div class="card-num">Ruch 02</div>
+        <div class="card-title" style="margin-top:4px;">Mirai Academy</div>
+        <p class="card-body" style="margin-top:6px;">Warsztaty AI dla Waszego zespołu + moduł „AI dla Menedżerów" sprzedawany pod Waszą marką do bazy 343 klientów.</p>
+      </div>
+      <div class="card-foot">→ Nowe kompetencje + nowa linia przychodów</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card" style="justify-content:space-between;">
+      <div>
+        <div class="card-num">Ruch 03</div>
+        <div class="card-title" style="margin-top:4px;">Mirai Vision</div>
+        <p class="card-body" style="margin-top:6px;">Wideo AI do kampanii i kursy online — wiedza Kontekstu jako produkt cyfrowy, który sprzedaje się 24/7 bez udziału trenera.</p>
+      </div>
+      <div class="card-foot">→ Ten sam zasób wiedzy, wielokrotnie większy zasięg</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="card dark" style="justify-content:space-between;">
+      <div>
+        <div class="card-num">Efekt</div>
+        <div class="card-title" style="margin-top:4px;">Więcej przychodów z tej samej wiedzy.</div>
+        <p class="card-body" style="margin-top:6px;">Marketing przyciąga. Academy podnosi kompetencje. Vision skaluje. Jeden partner — zero chaosu agencyjnego.</p>
+      </div>
+      <div class="card-foot">→ Jeden brief. Jedna odpowiedzialność.</div>
+    </div>
+  </div>
+  <div class="slide-n">03</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 04 — RUCH 01: MARKETING
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,16px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Ruch 01</div>
+  </div>
+
+  <div class="label">Marketing</div>
+
+  <div class="two-col" style="flex:1;min-height:0;">
+    <div class="col-l" style="justify-content:center;gap:clamp(8px,1.2%,14px);">
+      <span class="rule-sm"></span>
+      <div class="display">Marketing,<br>który się<br><em>rozlicza.</em></div>
+      <p class="body" style="margin-top:clamp(6px,1%,10px);">Nie zasięgi — koszt zapytania ofertowego. Nie ładne posty — klienci na salach szkoleniowych.</p>
+    </div>
+    <div class="col-r" style="justify-content:center;">
+      <div class="card">
+        <div class="card-num">Google Ads</div>
+        <div class="card-title">Intencja zakupowa</div>
+        <p class="card-body">„Szkolenie z przywództwa Warszawa" — trafiamy na człowieka, który właśnie szuka Waszej oferty. Budżet kontrolowany, wyniki mierzalne.</p>
+        <div class="card-foot">Koszt leada raportowany miesięcznie</div>
+      </div>
+      <div class="card">
+        <div class="card-num">LinkedIn Ads</div>
+        <div class="card-title">Wasz dokładny target</div>
+        <p class="card-body">HR business partnerzy, dyrektorzy personalni, członkowie zarządów — żyją na LinkedInie. Robert już tam publikuje. Wzmocnimy to systemowo.</p>
+        <div class="card-foot">B2B — dotarcie do zarządów i działów HR</div>
+      </div>
+      <div class="card">
+        <div class="card-num">Meta · Lejek · Treści</div>
+        <div class="card-title">Remarketing i lead magnets</div>
+        <p class="card-body">Blog, kanał YouTube, książki Roberta — zapakowane w lejek: lead magnet → newsletter → zapytanie ofertowe. Treść, która już istnieje, zaczyna aktywnie pracować.</p>
+        <div class="card-foot">Lejek konwersji od pierwszego dnia</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">04</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 05 — RUCH 02: MIRAI ACADEMY
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,16px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Ruch 02</div>
+  </div>
+
+  <div class="label">Mirai Academy</div>
+
+  <div class="two-col" style="flex:1;min-height:0;">
+    <div class="col-l" style="justify-content:center;gap:clamp(8px,1.2%,14px);">
+      <span class="rule-sm"></span>
+      <div class="display">AI nie<br>zastępuje.<br><em>Wzmacnia.</em></div>
+      <p class="body" style="margin-top:clamp(6px,1%,10px);">Pisałeś o współpracy w dobie AI. Pytanie nie brzmi już „czy AI nadchodzi" — tylko „czy to temat, o którym piszecie, czy produkt, który sprzedajecie".</p>
+      <div class="bq" style="margin-top:clamp(6px,1%,10px);">
+        „Współpraca się opłaca. Dlaczego współpraca może być źródłem sukcesów firmy w dobie AI?"
+        <div class="bq-source">— Robert St. Bokacki, Kontekst HR blog, kwiecień 2025</div>
+      </div>
+    </div>
+    <div class="col-r" style="justify-content:center;">
+      <div class="card">
+        <div class="card-num">Warstwa wewnętrzna</div>
+        <div class="card-title">Wasz zespół × AI</div>
+        <p class="card-body">Praktyczne warsztaty dla 10 konsultantów: przygotowanie materiałów szkoleniowych, badań i ofert w godziny zamiast dni. AI jako asystent trenera — nie zamiennik.</p>
+        <div class="card-foot">Metodyka bez zmian · efektywność na maksa</div>
+      </div>
+      <div class="card">
+        <div class="card-num">Warstwa komercyjna</div>
+        <div class="card-title">„AI dla Menedżerów"</div>
+        <p class="card-body">Gotowy moduł pod Waszą marką i metodyką. Sprzedajecie do bazy 343 klientów, którzy pytają o AI już dziś. Pełny dzień warsztatowy, format otwarty lub zamknięty.</p>
+        <div class="card-foot">Nowa linia przychodów od zaraz</div>
+      </div>
+      <div class="card dark">
+        <div class="card-num">Podział ról</div>
+        <div class="card-title">Wasza marka + nasza treść AI</div>
+        <p class="card-body">Kontekst HR jako gospodarz i sprzedawca. MiraiSolutions jako producent merytoryczny i techniczny. Zysk po Waszej stronie.</p>
+        <div class="card-foot">Zero kanibalizacji istniejącej oferty</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">05</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 06 — RUCH 03: MIRAI VISION
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(8px,1.2%,14px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Ruch 03</div>
+  </div>
+
+  <div class="label">Mirai Vision</div>
+
+  <div style="display:grid;grid-template-columns:1.1fr 1.9fr;gap:clamp(20px,3%,40px);flex:1;min-height:0;">
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.2%,14px);">
+      <span class="rule-sm"></span>
+      <div class="display">Wiedza<br>Kontekstu<br>sprzedaje się<br><em>o 3:00<br>w nocy.</em></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(6px,1%,10px);justify-content:center;">
+      <p class="body">Dziś wiedza Kontekstu żyje w głowach 10 konsultantów i na sali szkoleniowej. Jeden trener, jedna sala, jeden dzień — to nie skaluje.</p>
+      <div class="three-col" style="margin-top:clamp(4px,0.8%,8px);">
+        <div class="card">
+          <div class="card-num">01</div>
+          <div class="card-title">Wideo marketingowe</div>
+          <p class="card-body">Profesjonalne klipy na kampanie i social bez ekipy filmowej. Produkcja w dni, nie tygodnie.</p>
+          <div class="card-foot">Niższy koszt · wyższa częstotliwość</div>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <div class="card-title">Kursy online</div>
+          <p class="card-body">Moduły szkoleń Kontekstu zamienione w produkt e-learningowy premium — sprzedawany 24/7 bez trenera na sali.</p>
+          <div class="card-foot">Leadership Toolbox 2.0</div>
+        </div>
+        <div class="card dark">
+          <div class="card-num">Skok strategiczny</div>
+          <div class="card-title">Ze „sprzedajemy czas" na „sprzedajemy produkt".</div>
+          <p class="card-body">Firma edukacyjna z katalogiem kursów online ma przychód niezależny od kalendarza trenerów.</p>
+          <div class="card-foot">Najsilniejszy ruch z całej trójki</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">06</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 07 — SYSTEM: ZŁOŻENIE
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(8px,1.2%,14px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">System</div>
+  </div>
+
+  <div class="label">Jak to się składa</div>
+  <div class="display-sm">Trzy moduły. <em>Jeden system.</em></div>
+
+  <div style="flex:1;display:flex;flex-direction:column;gap:2px;margin-top:clamp(8px,1.2%,14px);border:1px solid var(--border);">
+    <!-- header -->
+    <div style="display:grid;grid-template-columns:1fr 32px 2fr 32px 1.6fr;background:var(--white);border-bottom:1px solid var(--border);">
+      <div style="padding:clamp(6px,1%,10px) clamp(10px,1.5%,16px);"><span class="section-tag">Moduł</span></div>
+      <div></div>
+      <div style="padding:clamp(6px,1%,10px) clamp(10px,1.5%,16px);border-left:1px solid var(--border);"><span class="section-tag">Co robimy</span></div>
+      <div></div>
+      <div style="padding:clamp(6px,1%,10px) clamp(10px,1.5%,16px);border-left:1px solid var(--border);"><span class="section-tag">Efekt dla Kontekstu</span></div>
+    </div>
+    <!-- row 1 -->
+    <div class="trow">
+      <div class="tcell">
+        <div class="card-num" style="margin-bottom:2px;">Ruch 01</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(13px,1.5vw,18px);letter-spacing:-0.02em;">Marketing</div>
+        <div class="body-sm" style="margin-top:2px;">Google · LinkedIn · Meta · Lejek</div>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm"><strong>Kampanie płatne</strong> rozliczane na koszt zapytania ofertowego. Treści Roberta i kanał YouTube zapakowane w lejek konwersji. Comiesięczny raport w liczbach.</p>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell" style="background:var(--white);">
+        <p class="body-sm" style="color:var(--ink);"><strong>Więcej klientów</strong> na szkolenia, doradztwo i coaching. Mierzalny zwrot z każdej złotówki.</p>
+      </div>
+    </div>
+    <!-- row 2 -->
+    <div class="trow">
+      <div class="tcell">
+        <div class="card-num" style="margin-bottom:2px;">Ruch 02</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(13px,1.5vw,18px);letter-spacing:-0.02em;">Mirai Academy</div>
+        <div class="body-sm" style="margin-top:2px;">Warsztaty · Moduł AI dla Menedżerów</div>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm"><strong>Warsztaty AI</strong> dla Waszego zespołu + gotowy moduł szkoleniowy pod Waszą marką. Sprzedajecie do bazy 343 klientów, którzy pytają o AI już dziś.</p>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm" style="color:var(--ink);"><strong>Nowa linia przychodów</strong> od zaraz. Kompetencje AI w zespole. Oferta, której klienci szukają.</p>
+      </div>
+    </div>
+    <!-- row 3 -->
+    <div class="trow">
+      <div class="tcell">
+        <div class="card-num" style="margin-bottom:2px;">Ruch 03</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(13px,1.5vw,18px);letter-spacing:-0.02em;">Mirai Vision</div>
+        <div class="body-sm" style="margin-top:2px;">Wideo AI · Kursy online</div>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm"><strong>Produkcja wideo AI</strong> na kampanie + zamiana szkoleń Kontekstu w kursy online premium. Leadership Toolbox jako produkt cyfrowy 24/7.</p>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm" style="color:var(--ink);"><strong>Przychód niezależny</strong> od kalendarza trenerów. Skok z modelu „sprzedajemy czas" na „sprzedajemy produkt".</p>
+      </div>
+    </div>
+    <!-- result row -->
+    <div class="trow dark" style="border-top:1px solid #333;">
+      <div class="tcell">
+        <div class="card-num" style="margin-bottom:2px;color:#555;">Wynik</div>
+        <div style="font-family:var(--ff-display);font-weight:700;font-size:clamp(13px,1.5vw,18px);letter-spacing:-0.02em;color:var(--bg);">Jeden<br>partner.</div>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p class="body-sm" style="color:#888;">Marketing przyciąga. Academy podnosi kompetencje. Vision skaluje. Jeden brief, jedna odpowiedzialność, zero żonglowania agencjami.</p>
+      </div>
+      <div class="tcell-arrow">→</div>
+      <div class="tcell">
+        <p style="font-family:var(--ff-display);font-weight:700;font-size:clamp(12px,1.3vw,16px);letter-spacing:-0.02em;color:var(--bg);">Więcej przychodów z tej samej wiedzy.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">07</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 08 — DLACZEGO MIRAISOLUTIONS
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,16px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Dlaczego my</div>
+  </div>
+
+  <div class="label">Dlaczego MiraiSolutions</div>
+
+  <div class="two-col" style="flex:1;min-height:0;">
+    <div class="col-l" style="justify-content:center;gap:clamp(8px,1.2%,14px);">
+      <span class="rule-sm"></span>
+      <div class="display">Partner,<br>nie<br><em>dostawca.</em></div>
+      <p class="body" style="margin-top:clamp(6px,1%,10px);">Mam tu przewagę, której nie ma żadna agencja z przetargu: zależy mi na tej firmie osobiście. Nie zniknę po trzech miesiącach.</p>
+    </div>
+    <div class="col-r" style="justify-content:center;">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">Pełny zakres pod jednym dachem</div>
+        <p class="card-body">Marketing, edukacja AI, produkcja wideo — bez żonglowania agencjami. Jeden brief, jedna odpowiedzialność, jedno rozliczenie.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">AI na poziomie produkcyjnym</div>
+        <p class="card-body">Nie hasła — działające systemy. Własna infrastruktura AI, wieloletnie doświadczenie w Europie i Azji Wschodniej.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">Znam Wasz świat</div>
+        <p class="card-body">Rozumiem Waszą metodykę i standard jakości. Nie będę go obniżał — będę go wzmacniał.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <div class="card-title">Elastyczny model, bez długich kontraktów</div>
+        <p class="card-body">Zaczynacie od jednego ruchu. Skalujecie, gdy działa. Brak wieloletnich zobowiązań, pełna przejrzystość kosztów.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">08</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 09 — PROPOZYCJA STARTU
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(8px,1.2%,14px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Propozycja</div>
+  </div>
+
+  <div class="label">Dwa scenariusze startu</div>
+  <div class="display-sm">Zaczynamy od<br><em>mierzalnego dowodu.</em></div>
+
+  <div class="two-col" style="flex:1;min-height:0;margin-top:clamp(8px,1.2%,14px);">
+    <div class="card" style="justify-content:space-between;gap:clamp(8px,1.2%,12px);">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="card-num">Opcja A — rekomendowana</div>
+        <div class="card-title">90-dniowy pilot marketingowy</div>
+        <p class="card-body">Google Ads + LinkedIn + lejek konwersji — z twardym raportowaniem kosztu zapytania ofertowego co miesiąc. Równolegle: 1 warsztat AI dla zespołu jako próbka Mirai Academy.</p>
+        <div class="rule" style="margin:4px 0;"></div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div class="body-sm"><span style="color:var(--ink-light);font-family:var(--ff-mono);margin-right:8px;">──</span>Start w ciągu 2 tygodni</div>
+          <div class="body-sm"><span style="color:var(--ink-light);font-family:var(--ff-mono);margin-right:8px;">──</span>Raport po 30 dniach: pierwsze liczby na stole</div>
+          <div class="body-sm"><span style="color:var(--ink-light);font-family:var(--ff-mono);margin-right:8px;">──</span>Decyzja o kontynuacji na podstawie danych</div>
+          <div class="body-sm"><span style="color:var(--ink-light);font-family:var(--ff-mono);margin-right:8px;">──</span>Budżet mediowy osobno — pełna przejrzystość</div>
+        </div>
+      </div>
+      <span class="pill">Szybko mierzalne</span>
+    </div>
+
+    <div class="card dark" style="justify-content:space-between;gap:clamp(8px,1.2%,12px);">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="card-num">Opcja B — pełny system</div>
+        <div class="card-title">Marketing + Academy + kurs pilotażowy</div>
+        <p class="card-body">Wszystkie trzy ruchy uruchamiane równolegle. Marketing buduje popyt, Academy tworzy nowy produkt, Vision dostarcza pierwszy kurs online do przetestowania na bazie klientów.</p>
+        <div class="rule" style="margin:4px 0;background:#333;"></div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div class="body-sm" style="color:#888;"><span style="color:#555;font-family:var(--ff-mono);margin-right:8px;">──</span>Pełna integracja od dnia pierwszego</div>
+          <div class="body-sm" style="color:#888;"><span style="color:#555;font-family:var(--ff-mono);margin-right:8px;">──</span>Pilotażowy kurs online gotowy w 60 dni</div>
+          <div class="body-sm" style="color:#888;"><span style="color:#555;font-family:var(--ff-mono);margin-right:8px;">──</span>Efekt systemu widoczny wcześniej</div>
+          <div class="body-sm" style="color:#888;"><span style="color:#555;font-family:var(--ff-mono);margin-right:8px;">──</span>Większy nakład na start, większy zwrot</div>
+        </div>
+      </div>
+      <span class="pill" style="background:var(--bg);color:var(--ink);">Największy impakt</span>
+    </div>
+  </div>
+  <div class="slide-n">09</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SLAJD 10 — NASTĘPNY KROK
+════════════════════════════════════════════ -->
+<div class="slide" style="gap:clamp(10px,1.5%,16px);">
+  <div class="top-bar">
+    <div class="wordmark">MiraiSolutions.</div>
+    <div class="section-tag">Następny krok</div>
+  </div>
+
+  <div class="label">Co dalej</div>
+
+  <div class="two-col" style="flex:1;min-height:0;">
+    <div class="col-l" style="justify-content:space-between;">
+      <div style="display:flex;flex-direction:column;gap:clamp(8px,1.2%,14px);">
+        <span class="rule-sm"></span>
+        <div class="display">Co<br>dalej?</div>
+        <p class="body">Nie proszę o decyzję na wszystko dziś. Jeden krok, twarde liczby, rozmowa o całości.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(4px,0.8%,8px);">
+        <div class="stat-card dark">
+          <div class="stat-value">5</div>
+          <div class="stat-label">dni roboczych na wycenę i harmonogram</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">30</div>
+          <div class="stat-label">dni do pierwszego raportu z liczb</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">90</div>
+          <div class="stat-label">dni pilotu do decyzji o pełnej skali</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-r" style="justify-content:flex-start;">
+      <div class="card dark" style="flex:1;justify-content:space-between;padding:clamp(16px,2.5%,28px);">
+        <div>
+          <div class="card-num">Dziś ustalamy</div>
+          <div style="font-family:var(--ff-display);font-weight:800;font-size:clamp(18px,2.5vw,30px);letter-spacing:-0.03em;line-height:1.05;color:var(--bg);margin-top:clamp(6px,1%,10px);">
+            Opcja A czy B?<br>Termin warsztatu próbnego AI.<br>Punkt kontaktu po Twojej stronie.
+          </div>
+        </div>
+        <div style="margin-top:clamp(12px,2%,20px);">
+          <div class="rule" style="background:#333;margin-bottom:clamp(10px,1.5%,14px);"></div>
+          <div class="card-num" style="margin-bottom:4px;">Kontakt</div>
+          <div style="font-family:var(--ff-display);font-weight:500;font-size:clamp(11px,1.1vw,13px);letter-spacing:-0.01em;color:var(--bg);">Mateusz Więckowski</div>
+          <div class="body-sm" style="color:#888;">hello@miraisolutions.org</div>
+          <div style="display:flex;gap:8px;margin-top:clamp(10px,1.5%,14px);flex-wrap:wrap;">
+            <span class="pill" style="background:var(--bg);color:var(--ink);">Marketing</span>
+            <span class="pill" style="background:var(--bg);color:var(--ink);">Mirai Academy</span>
+            <span class="pill" style="background:var(--bg);color:var(--ink);">Mirai Vision</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:clamp(6px,1%,10px);">
+        <div class="note-label">Podsumowanie</div>
+        <p class="body-sm">Miękkie kompetencje Kontekstu. <strong>Twarde wyniki MiraiSolutions.</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-n">10</div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- PRINT BUTTON -->
+<div class="print-btn-wrap" style="text-align:center;padding:28px 0 36px;">
+  <button onclick="window.print()" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;background:#111;color:#F2F1EE;border:none;padding:13px 32px;border-radius:9999px;cursor:pointer;">
+    Drukuj / Zapisz PDF
+  </button>
+</div>
+</body>
+</html>
